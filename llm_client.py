@@ -6,7 +6,6 @@ Works with: OpenAI, Claude, Gemini, DeepSeek, Qwen, local models, etc.
 from __future__ import annotations
 
 import base64
-import httpx
 import aiohttp
 from dataclasses import asdict, dataclass
 from openai import OpenAI, AsyncOpenAI
@@ -166,16 +165,17 @@ class LLMClient:
             self.client = anthropic.Anthropic(api_key=api_key)
             self.async_client = anthropic.AsyncAnthropic(api_key=api_key)
         else:
+            # Pass seconds so the SDK can construct its own HTTP transport's timeout.
             self.client = OpenAI(
                 api_key=api_key or "not-needed",  # 本地模型可能不需要
                 base_url=base_url,
-                timeout=httpx.Timeout(timeout),
+                timeout=timeout,
                 max_retries=max(0, max_retries),
             )
             self.async_client = AsyncOpenAI(
                 api_key=api_key or "not-needed",
                 base_url=base_url,
-                timeout=httpx.Timeout(timeout),
+                timeout=timeout,
                 max_retries=max(0, max_retries),
             )
     
