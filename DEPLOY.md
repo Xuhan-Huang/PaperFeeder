@@ -84,8 +84,8 @@ name: Daily Paper Digest
 
 on:
   schedule:
-    # Trial 07:56 Beijing time; send when report generation completes
-    - cron: '56 7 * * *'
+    # Trial 04:23 Beijing time; send when report generation completes
+    - cron: '23 4 * * *'
       timezone: 'Asia/Shanghai'
   workflow_dispatch:  # Allow manual trigger
 
@@ -330,7 +330,7 @@ Or use a scheduler container like [ofelia](https://github.com/mcuadros/ofelia).
 
 ### Email Delivery
 
-Daily generation is triggered at 07:56 Asia/Shanghai as a trial targeting arrival around
+Daily generation is triggered at 04:23 Asia/Shanghai as a trial targeting arrival around
 11:00. Daily and manual runs send through Resend immediately after generation.
 Dry runs never call Resend. The runner does not wait, and requests omit `scheduled_at`.
 Arrival time depends on GitHub scheduling, generation time, and email delivery; 11:00 is
@@ -355,9 +355,10 @@ within each historical period and averages over alternative priors. Trigger time
 calendar period remain confounded, so this is an experimental choice, not a calibrated
 arrival prediction. Do not treat scheduler delay as constant across trigger times.
 
-Starting October 1, the next trial uses 07:56, with an initial review after the
-October 1-3 runs. Keep the model and generation settings fixed, then compare scheduler
-delay, generation time, and delivery status after three runs. Resend
+On December 13 and 14, the 07:56 schedule produced runs at 19:00 and 19:48 Beijing
+time. Both submitted email within six minutes of run creation. Starting December 15,
+2026, try 04:23 using the native GitHub Actions schedule. Review the first three runs
+for scheduling delay, processing time, and delivery status. Resend
 `created_at` measures request acceptance, not the recipient's exact inbox time. The
 trial does not revert automatically or create a monitoring task. A local commit must
 be pushed to the default branch to affect Actions.
@@ -376,7 +377,7 @@ before sending as before. No additional secrets or scheduler are required.
 
 ### 2. Cost Optimization
 
-Daily generation is scheduled for 07:56 Asia/Shanghai, with immediate Resend delivery.
+Daily generation is scheduled for 04:23 Asia/Shanghai, with immediate Resend delivery.
 The default paper count passed to synthesis is 8, with up to 18,000 evidence characters
 per paper. Coarse filtering still selects up to 20 candidates; enrichment and fine-ranking
 costs are not reduced by this limit. A manual `max_papers=10` workflow input allows a
